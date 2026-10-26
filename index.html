@@ -263,10 +263,7 @@ banner sub text
         <button role="tab" aria-selected="true" data-tab="claude-code">Claude Code</button>
         <button role="tab" aria-selected="false" data-tab="claude-desktop">Claude Desktop</button>
         <!-- client tabs: built by docs.mjs from keyline's README; change them there -->
-        <button role="tab" aria-selected="false" data-tab="cursor">Cursor</button>
-        <button role="tab" aria-selected="false" data-tab="vs-code">VS Code</button>
-        <button role="tab" aria-selected="false" data-tab="codex">Codex</button>
-        <button role="tab" aria-selected="false" data-tab="gemini-cli">Gemini CLI</button>
+        <button role="tab" aria-selected="false" data-tab="codex-chatgpt">Codex (ChatGPT)</button>
         <button role="tab" aria-selected="false" data-tab="other-clients">Other clients</button>
         <!-- /client tabs -->
         <button role="tab" aria-selected="false" data-tab="ci">GitHub Actions</button>
@@ -281,80 +278,17 @@ banner sub text
         <p>Designs and their renders go in <code>~/keyline</code>, a folder per design, where you can also put the images and logos Claude should use. To work in folders of your own instead: open Settings → Extensions → keyline → Configure, add them, and click <strong>Save</strong>.</p>
       </div>
       <!-- client panels: built by docs.mjs from keyline's README; change them there -->
-      <div class="panel" data-panel="cursor" hidden>
+      <div class="panel" data-panel="codex-chatgpt" hidden>
         <p>First <a href="docs/install/#other-clients-install-then-add">install keyline</a> (on a Mac: <code>brew install keyline-dev/tap/keyline-mcp</code>), then:</p>
-        <p><a href="https://cursor.com/en/install-mcp?name=keyline&amp;config=eyJjb21tYW5kIjoia2V5bGluZS1tY3AifQ%3D%3D">Add to Cursor</a>, or add this to <code>~/.cursor/mcp.json</code>:</p>
-<div class="code"><pre><code>{ &quot;mcpServers&quot;: { &quot;keyline&quot;: { &quot;command&quot;: &quot;keyline-mcp&quot; } } }</code></pre><button class="copy">Copy</button></div>
-      </div>
-      <div class="panel" data-panel="vs-code" hidden>
-        <p>First <a href="docs/install/#other-clients-install-then-add">install keyline</a> (on a Mac: <code>brew install keyline-dev/tap/keyline-mcp</code>), then:</p>
-        <div class="code"><pre><code>code --add-mcp '{&quot;name&quot;:&quot;keyline&quot;,&quot;command&quot;:&quot;keyline-mcp&quot;}'</code></pre><button class="copy">Copy</button></div>
-      </div>
-      <div class="panel" data-panel="codex" hidden>
-        <p>First <a href="docs/install/#other-clients-install-then-add">install keyline</a> (on a Mac: <code>brew install keyline-dev/tap/keyline-mcp</code>), then:</p>
-        <div class="code"><pre><code>codex mcp add keyline -- keyline-mcp</code></pre><button class="copy">Copy</button></div>
-      </div>
-      <div class="panel" data-panel="gemini-cli" hidden>
-        <p>First <a href="docs/install/#other-clients-install-then-add">install keyline</a> (on a Mac: <code>brew install keyline-dev/tap/keyline-mcp</code>), then:</p>
-        <div class="code"><pre><code>gemini mcp add --scope user keyline keyline-mcp</code></pre><button class="copy">Copy</button></div>
+        <p>Codex is OpenAI&#39;s coding agent, included in ChatGPT plans. Its app, CLI and IDE extension share one setting:</p>
+<div class="code"><pre><code>codex mcp add keyline -- keyline-mcp</code></pre><button class="copy">Copy</button></div>
+<p>ChatGPT itself, like grok.com and the xAI API, connects only to remote servers, so it can&#39;t start keyline, which runs on your machine.</p>
       </div>
       <div class="panel" data-panel="other-clients" hidden>
         <p>First <a href="docs/install/#other-clients-install-then-add">install keyline</a> (on a Mac: <code>brew install keyline-dev/tap/keyline-mcp</code>), then:</p>
-        <p>Most clients take this JSON, in the file below; links go to each client&#39;s guide.</p>
+        <p>Any client that starts local (stdio) MCP servers works, Cursor, VS Code and Gemini CLI included. Add a server named <code>keyline</code> whose command is <code>keyline-mcp</code>, in the client&#39;s MCP settings or with its <code>mcp add</code> command. Most clients take this JSON:</p>
 <div class="code"><pre><code>{ &quot;mcpServers&quot;: { &quot;keyline&quot;: { &quot;command&quot;: &quot;keyline-mcp&quot; } } }</code></pre><button class="copy">Copy</button></div>
-<div class="table"><table>
-<thead>
-<tr>
-<th>Client</th>
-<th>Where</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>Claude Code, without the plugin (and on Windows)</td>
-<td><code>claude mcp add --scope user keyline -- keyline-mcp</code></td>
-</tr>
-<tr>
-<td>Claude Desktop, without the <code>.mcpb</code></td>
-<td>Settings → Developer → Edit Config, with the full path (<code>/opt/homebrew/bin/keyline-mcp</code>); it doesn&#39;t read your shell&#39;s PATH</td>
-</tr>
-<tr>
-<td><a href="https://docs.devin.ai/desktop/cascade/mcp">Devin Desktop</a> (Windsurf)</td>
-<td><code>~/.config/devin/mcp_config.json</code>; still named Windsurf: <code>~/.codeium/windsurf/mcp_config.json</code></td>
-</tr>
-<tr>
-<td><a href="https://docs.cline.bot/mcp/configuring-mcp-servers">Cline</a></td>
-<td>MCP Servers panel → <code>cline_mcp_settings.json</code></td>
-</tr>
-<tr>
-<td><a href="https://antigravity.google/docs/mcp">Antigravity</a></td>
-<td><code>~/.gemini/config/mcp_config.json</code></td>
-</tr>
-<tr>
-<td><a href="https://kiro.dev/docs/mcp/configuration/">Kiro</a></td>
-<td><code>~/.kiro/settings/mcp.json</code></td>
-</tr>
-<tr>
-<td><a href="https://www.jetbrains.com/help/ai-assistant/configure-an-mcp-server.html">JetBrains</a> AI Assistant, <a href="https://junie.jetbrains.com/docs/junie-cli-mcp-configuration.html">Junie</a></td>
-<td>Settings → Tools → AI Assistant → MCP → Add; Junie: <code>~/.junie/mcp/mcp.json</code></td>
-</tr>
-<tr>
-<td><a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-copilot-cli">GitHub Copilot CLI</a></td>
-<td><code>/mcp add</code> in Copilot CLI</td>
-</tr>
-<tr>
-<td><a href="https://docs.x.ai/build/features/mcp-servers">Grok Build</a></td>
-<td><code>grok mcp add keyline -- keyline-mcp</code></td>
-</tr>
-<tr>
-<td><a href="https://opencode.ai/docs/mcp-servers/">opencode</a></td>
-<td><code>opencode.json</code>: <code>&quot;mcp&quot;: { &quot;keyline&quot;: { &quot;type&quot;: &quot;local&quot;, &quot;command&quot;: [&quot;keyline-mcp&quot;] } }</code></td>
-</tr>
-<tr>
-<td><a href="https://docs.warp.dev/knowledge-and-collaboration/mcp">Warp</a></td>
-<td>Settings → Agents → MCP servers → Add: <code>{ &quot;keyline&quot;: { &quot;command&quot;: &quot;keyline-mcp&quot; } }</code></td>
-</tr>
-</tbody></table></div>
-<p>Any client that starts stdio servers works. ChatGPT, grok.com and the xAI API connect only to remote servers, so they can&#39;t start keyline, which runs on your machine.</p>
+<p>Claude Code without the plugin (and on Windows): <code>claude mcp add --scope user keyline -- keyline-mcp</code>. Claude Desktop without the <code>.mcpb</code>: Settings → Developer → Edit Config, with the full path (<code>/opt/homebrew/bin/keyline-mcp</code>), since it doesn&#39;t read your shell&#39;s PATH.</p>
       </div>
       <!-- /client panels -->
       <div class="panel" data-panel="ci" hidden>
