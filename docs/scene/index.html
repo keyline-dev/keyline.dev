@@ -698,6 +698,18 @@ CSS written CSS&#39;s way reads as meant: <code>padding: &quot;48px 40px&quot;</
 <td>false</td>
 <td>Leaves the clip&#39;s own sound out of MP4 and WebM output</td>
 </tr>
+<tr>
+<td><code>volume</code></td>
+<td>number</td>
+<td>1</td>
+<td>Loudness of the clip&#39;s own sound; 1 is as recorded. It levels clips recorded louder or quieter than the others</td>
+</tr>
+<tr>
+<td><code>speech</code></td>
+<td>list of <code>[start, end]</code>, Seconds</td>
+<td>none</td>
+<td>When somebody talks, in the clip file&#39;s own time, so it holds however the clip is trimmed, sped up or moved: the <a href="#soundtrack">soundtrack</a> drops then. <code>[]</code> is never</td>
+</tr>
 </tbody></table></div>
 <p>A clip&#39;s sound plays with its pictures: from <code>trimStart</code>, at <code>playbackRate</code>, looping with it, and only while its shot is on; several clips&#39; sounds are mixed. Stills (<code>time</code>, or a scene at rest) show the clip&#39;s frame at that moment.</p>
 <h3 id="shapes"><a class="anchor" href="#shapes">Shapes</a></h3>
@@ -1961,6 +1973,12 @@ CSS written CSS&#39;s way reads as meant: <code>padding: &quot;48px 40px&quot;</
 <td>Loudness; 1 is as recorded</td>
 </tr>
 <tr>
+<td><code>duck</code></td>
+<td>0–1, or boolean</td>
+<td>0.2 when a clip has any <code>speech</code> (<code>[]</code> is none), else off</td>
+<td>Its level while somebody talks, as a share of <code>volume</code>: 0.2 is 14 dB quieter, 0.5 is 6. <code>true</code> is 0.2, <code>false</code> is off</td>
+</tr>
+<tr>
 <td><code>trimStart</code></td>
 <td>Seconds</td>
 <td>0</td>
@@ -1979,7 +1997,11 @@ CSS written CSS&#39;s way reads as meant: <code>padding: &quot;48px 40px&quot;</
 <td>Fall to silence at the video&#39;s end</td>
 </tr>
 </tbody></table></div>
-<p>Set it with <code>layer_update</code>&#39;s <code>{target: {scene: true}, set: {audio: …}}</code>; <code>music</code>, <code>soundtrack</code> or an asset id alone read as it, and <code>null</code> removes it. A sound shorter than the video ends in silence. Animated PNG and GIF have no sound; <code>render</code>&#39;s <code>muted</code> leaves it out of video.</p>
+<p>Set it with <code>layer_update</code>&#39;s <code>{target: {scene: true}, set: {audio: …}}</code>; <code>music</code>, <code>soundtrack</code> or an asset id alone read as it, and <code>null</code> removes it. A change without an <code>asset</code> (<code>{audio: {duck: 0.3}}</code>) keeps the rest as it is; one with an <code>asset</code> replaces it. A sound shorter than the video ends in silence. Animated PNG and GIF have no sound; <code>render</code>&#39;s <code>muted</code> leaves it out of video.</p>
+<p>To keep music under people talking, say when they talk: <code>speech</code> on each <a href="#video">clip</a>, in the clip file&#39;s own seconds.</p>
+<pre><code class="language-json">{&quot;type&quot;: &quot;video&quot;, &quot;asset&quot;: &quot;dana&quot;, &quot;trimStart&quot;: 10, &quot;volume&quot;: 1.4, &quot;speech&quot;: [[13, 17], [19.5, 24]]}
+</code></pre>
+<p>The music drops over the 0.3 s before the talking starts and returns over the 0.6 s after it ends; stretches closer than that are one drop. It follows the times given, not the sound, so a game&#39;s noise behind the voice doesn&#39;t hold it down. Once it drops for one clip, a clip without <code>speech</code> counts as talking for as long as it&#39;s heard (never at <code>volume</code> 0): give it <code>&quot;speech&quot;: []</code>, or <code>muted</code>, when nobody does. <a href="../../docs/tools/#render"><code>render</code>&#39;s reply</a> says when the music drops, and names a clip none of whose <code>speech</code> is played (times counted from the video&#39;s start, say, rather than the file&#39;s).</p>
 <h3 id="shots-and-transitions"><a class="anchor" href="#shots-and-transitions">Shots and transitions</a></h3>
 <p>A layer of <code>type: &quot;shot&quot;</code> is a shot: a full-size frame that plays in turn with the other shots instead of stacking. Times inside a shot (<code>enter</code>, <code>animate</code>, a clip&#39;s <code>delay</code>) count from the shot&#39;s own start. Layers that aren&#39;t shots, such as a logo or a caption bar, stay on across all of them. At rest, the first shot shows. Every shot is checked at every size; to keep one out of a size that never plays it (an A4 page of a video&#39;s first shot), hide it there: <code>&quot;media&quot;: {&quot;a4-portrait&quot;: {&quot;hidden&quot;: true}}</code>. Its checks and facts then skip that size.</p>
 <pre><code class="language-json">{&quot;id&quot;: &quot;s1&quot;, &quot;type&quot;: &quot;shot&quot;, &quot;duration&quot;: 3, &quot;children&quot;: [&quot;…&quot;]}
@@ -2059,12 +2081,12 @@ CSS written CSS&#39;s way reads as meant: <code>padding: &quot;48px 40px&quot;</
 <p>A change that breaks any of these rules is refused whole, with a one-line error (<a href="../../docs/tools/#errors">Tools and replies</a>); what the layout does at each size (overflow, clipping, contrast) is never refused, but reported as <a href="../../docs/tools/#problem-lines">problems</a>.</p>
 <ul>
 <li>Unknown fields, in layers and in every object inside them.</li>
-<li>Values of the wrong type or out of range: opacity 0–1, <code>fontWeight</code> 100–900 in 100s, <code>minimumScaleFactor</code> above 0 and at most 1, <code>flexGrow</code> ≥ 0, polygon <code>sides</code> ≥ 3, video <code>playbackRate</code> 0.01–100, sizes at least 1 px with <code>scale</code> above 0.</li>
+<li>Values of the wrong type or out of range: opacity 0–1, <code>fontWeight</code> 100–900 in 100s, <code>minimumScaleFactor</code> above 0 and at most 1, <code>flexGrow</code> ≥ 0, polygon <code>sides</code> ≥ 3, video <code>playbackRate</code> 0.01–100, <code>duck</code> 0–1, a <code>speech</code> start before its end, sizes at least 1 px with <code>scale</code> above 0.</li>
 <li>Values whose unit was likely mistaken: a <code>lineHeight</code> above 4 (px, not × <code>fontSize</code>), a motion <code>duration</code> of 100 or more that&#39;s longer than the scene (ms, not seconds).</li>
 <li>Layout fields on a frame that isn&#39;t a stack or grid (<code>padding</code> without <code>flexDirection</code>), and <code>margin</code> without <code>place</code>.</li>
 <li>An unknown token, style, component, asset, parent frame or <code>media</code> key; a duplicate layer id.</li>
 <li>Shots that aren&#39;t top level, have no positive <code>duration</code>, or whose transition is longer than a shot it joins; <code>split</code> on anything but text; <code>count</code> on a layer whose text has no <code>{{n}}</code>; <code>draw</code> or <code>count</code> on split text.</li>
-<li>An <code>audio</code> asset without sound, or a negative <code>volume</code>, <code>trimStart</code>, <code>fadeIn</code> or <code>fadeOut</code>; a sound used as an image or video.</li>
+<li>An <code>audio</code> asset without sound, or a negative <code>volume</code> (a clip&#39;s too), <code>trimStart</code>, <code>fadeIn</code> or <code>fadeOut</code>; a sound used as an image or video.</li>
 </ul>
 <div class="table"><table>
 <thead>
