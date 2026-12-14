@@ -228,7 +228,7 @@ section h2 {
 }
 .section-lead { color: var(--muted); max-width: 40em; margin: 12px 0 0; }
 .section-lead, .case-lead, .vs-note, .panel p, .feature p, .steps p { text-wrap: pretty; }
-.how, .features, .gallery, .versus, .faq, .install { padding-top: 120px; }
+.how, .features, .video, .gallery, .versus, .faq, .install { padding-top: 120px; }
 .hero { padding-bottom: 8px; }
 
 .steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto 1fr; gap: 0 20px; }
@@ -266,6 +266,10 @@ pre {
   line-height: 1.55;
   overflow-x: auto;
 }
+
+/* What to ask for, above the video it made. */
+.msg.ask { margin: 32px 0 20px; border-radius: 14px 14px 14px 4px; }
+.feature p a { color: inherit; }
 
 /* keyline vs a headless browser. Series colours validated for CVD in both modes. */
 .vs-stat { margin: 28px 0 0; font-size: clamp(24px, 3vw, 34px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.2; max-width: 24em; text-wrap: balance; }
@@ -364,7 +368,8 @@ pre {
   .proves { font-size: 12px; margin-top: 4px; flex-basis: 100%; text-wrap: balance; }
   .hero { padding-top: 56px; }
   .calls i { display: none; }
-  .how, .features, .gallery, .versus, .faq, .install { padding-top: 88px; }
+  .how, .features, .video, .gallery, .versus, .faq, .install { padding-top: 88px; }
+  .ask { max-width: none; }
   .steps { grid-template-columns: 1fr; grid-template-rows: none; gap: 16px; }
   .steps li { display: flex; flex-direction: column; grid-row: auto; }
   .steps pre { margin-top: 16px; align-self: stretch; }

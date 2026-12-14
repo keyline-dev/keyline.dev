@@ -255,6 +255,7 @@ writeFileSync('index.html', between(between(home, 'client tabs', tabs), 'client 
 // where the plain-text docs are. The benchmark figures are the home page's.
 const FACTS = `- Works with Claude Code, Claude Desktop, Cursor, Codex, Gemini CLI, VS Code, GitHub Copilot CLI, Antigravity, Grok Build, Kiro, opencode, JetBrains AI and Junie, Warp, Devin Desktop (Windsurf), Cline and any stdio MCP client; on macOS, Linux, Windows, Docker and GitHub Actions.
 - Outputs PNG, JPEG, WebP, vector PDF, GIF, animated PNG, MP4 and WebM, at every size from one master layout.
+- Edits video: clips trimmed, cropped, slowed or looped, joined by cuts and transitions, with moving titles and a soundtrack that drops while people talk; MP4 and WebM with sound, through ffmpeg.
 - Deterministic: no model generates pixels; the same scene always renders the same design.
 - In a benchmark (Claude Opus 5, 5 runs each on two tasks, a speaker card and a flyer) an agent used 2× fewer tokens than with HTML + headless Chrome, and 6× fewer than with Playwright MCP, and was correct as often.
 - An alternative to Puppeteer or Playwright HTML-to-image screenshots, hosted image APIs like Bannerbear or Placid, and the Canva or Figma APIs, for agents.

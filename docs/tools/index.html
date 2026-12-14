@@ -34,6 +34,7 @@
     <div class="wrap nav-row">
       <a class="brand" href="../../" aria-label="keyline home"><picture><source srcset="../../logo/lockup-nav-dark.svg" media="(prefers-color-scheme: dark)"><img src="../../logo/lockup-nav-light.svg" alt="keyline" width="90" height="26"></picture></a>
       <nav>
+        <a href="../../#video">Video</a>
         <a href="../../#how">How it works</a>
         <a href="../../#gallery">Examples</a>
         <a href="../../docs/">Docs</a>
@@ -46,11 +47,11 @@
     <nav class="doc-side" aria-label="Docs"><a href="../../docs/install/">Install</a><a href="../../docs/">Concepts</a><a href="../../docs/scene/">Scene format</a><a href="../../docs/tools/" aria-current="page">Tools and replies</a><a href="../../benchmark/">Benchmark</a></nav>
     <article class="prose">
 <h1>Tools and replies</h1>
-<p>keyline-mcp exposes six tools. This page lists each tool&#39;s inputs and the exact shape of its replies, and how the server is configured. What the fields of a scene mean is in the <a href="../../docs/scene/">scene format reference</a>; the ideas behind both are in <a href="../../docs/">Concepts</a>. The <code>layer_add</code> tool description carries a compact version of the scene format for the agent.</p>
+<p>keyline-mcp exposes seven tools. This page lists each tool&#39;s inputs and the exact shape of its replies, and how the server is configured. What the fields of a scene mean is in the <a href="../../docs/scene/">scene format reference</a>; the ideas behind both are in <a href="../../docs/">Concepts</a>. The <code>layer_add</code> tool description carries a compact version of the scene format for the agent.</p>
 <ul>
 <li><a href="#conventions">Conventions</a></li>
 <li><a href="#replies">Replies</a>: problem lines, markers, facts, drawn text, output files</li>
-<li>The tools: <a href="#scene_create"><code>scene_create</code></a> · <a href="#asset_add"><code>asset_add</code></a> · <a href="#layer_add"><code>layer_add</code></a> · <a href="#layer_update"><code>layer_update</code></a> · <a href="#scene_describe"><code>scene_describe</code></a> · <a href="#render"><code>render</code></a></li>
+<li>The tools: <a href="#scene_create"><code>scene_create</code></a> · <a href="#asset_add"><code>asset_add</code></a> · <a href="#layer_add"><code>layer_add</code></a> · <a href="#layer_update"><code>layer_update</code></a> · <a href="#scene_describe"><code>scene_describe</code></a> · <a href="#render"><code>render</code></a> · <a href="#status"><code>status</code></a></li>
 <li><a href="#templates-and-variants">Templates and variants</a></li>
 <li><a href="#output-formats">Output formats</a></li>
 <li><a href="#server-configuration">Server configuration</a>: flags, <a href="#rendering-without-an-agent">rendering without an agent</a>, data, fonts, ffmpeg</li>
@@ -87,6 +88,10 @@
 <td><a href="#render"><code>render</code></a></td>
 <td>Writes image, animation or video files per size, a still of a moment, or one variant per row of variables</td>
 </tr>
+<tr>
+<td><a href="#status"><code>status</code></a></td>
+<td>Says which version of keyline is running, and whether it finds ffmpeg</td>
+</tr>
 </tbody></table></div>
 <h2 id="conventions"><a class="anchor" href="#conventions">Conventions</a></h2>
 <ul>
@@ -97,7 +102,7 @@
 <li><strong>Unknown arguments are refused</strong>, like unknown scene fields, so a misspelled one is never silently ignored.</li>
 <li><strong>Replies are compact text, not JSON.</strong> Their parts are described once, under <a href="#replies">Replies</a>.</li>
 <li><strong>Errors are one line</strong> that names what failed and how to fix it, and change nothing (<a href="#errors">Errors</a>).</li>
-<li><strong>Annotations tell the client what a tool does</strong>: each has a <code>title</code>; only <code>scene_describe</code> is read-only, and only <code>layer_update</code> is destructive (a deleted layer can&#39;t be brought back).</li>
+<li><strong>Annotations tell the client what a tool does</strong>: each has a <code>title</code>; only <code>scene_describe</code> and <code>status</code> are read-only, and only <code>layer_update</code> is destructive (a deleted layer can&#39;t be brought back).</li>
 </ul>
 <h2 id="replies"><a class="anchor" href="#replies">Replies</a></h2>
 <h3 id="versions-and-ids"><a class="anchor" href="#versions-and-ids">Versions and ids</a></h3>
@@ -626,6 +631,13 @@ fonts: Bricolage Grotesque 800, Inter 400/600
 </code></pre>
 <p>A still or PDF of a moving scene says which moment it shows, before its size: <code>at rest, shot s1</code> (or <code>at 2.5s, shot s2</code> with <code>time</code>). A PDF embeds its photos at most at 300 dpi of their drawn size, opaque ones as JPEG at <code>quality</code> (90 by default). A PDF gives its page in points (a print preset&#39;s, such as A4&#39;s 595×842, or 1 pt per px) and the lowest resolution of its photos on that page. The last line names the fonts the texts are drawn in, once per render: each family with its weights, <code>900→700</code> when the family has no face for a weight and a nearer one is drawn, <code>(fallback)</code> when the family has no face at all.</p>
 <p>A moving format gives its length, frame count and frame rate; GIF and APNG also say whether they loop (<code>loops</code>) or stop on their last frame (<code>plays once</code>), from the scene&#39;s <code>loop</code>; MP4 and WebM say <code>with sound</code> when they carry any, then when the <a href="../../docs/scene/#soundtrack">soundtrack</a> drops under speech and to what share of its level (<code>music at 20% 2.5–4.5 6–8.5s</code>, the first 8 stretches), and any clip that plays none of its <code>speech</code> (<code>none of dana&#39;s speech is played</code>); <code>last shot held 0.4s</code> means the scene&#39;s <code>duration</code> outlasts its shots and the last one holds. An agent opening an animated file sees only its first frame, so these facts are how it checks one. With <code>maxKB</code>, <code>quality N</code> follows when the quality was lowered (a lowered frame rate shows in the facts), or <code>!too-big</code> when even the lowest setting doesn&#39;t fit. MP4 and WebM always say how they were encoded, with any encoder: <code>quality N</code> (1–100, default 90, lower when <code>maxKB</code> needed it), or <code>bitrate Nk</code> when a hardware encoder needed a lower one for <code>maxKB</code>. With <code>rows</code>, each line starts with <code>r&lt;row&gt;</code>. With <code>preview</code>, the reply also carries the preview as an image of what was rendered, each row no wider than 2000 px: the sizes side by side, a row per row of tokens (up to 6); or, for a moving format (APNG, GIF, MP4, WebM), a row per size of up to 6 moments through it (from the first row of tokens): each shot&#39;s middle, the last frame when the scene loops or a layer leaves (its seam), then the middle of each entrance and keyframe track (or where it&#39;s biggest when it grows: a <code>pop</code>&#39;s overshoot, a pulse), earliest first, then even steps, none within a quarter second of another; named in a last line, with each shot&#39;s time for a scene of shots (<code>preview at 1 2.7 4.2 5.3 6.9 7.97s · shots 0–2 2–3.5 3.5–8</code>).</p>
+<h2 id="status"><a class="anchor" href="#status">status</a></h2>
+<p>No inputs.</p>
+<p>Reply: the version of keyline that&#39;s running, then the <a href="#ffmpeg">ffmpeg</a> it uses and where that is. ffmpeg is run to check that it works; when it&#39;s missing or broken, the reply says how to install it:</p>
+<pre><code class="language-text">keyline 0.11.0, ffmpeg 7.1.1 (/opt/homebrew/bin/ffmpeg)
+</code></pre>
+<pre><code class="language-text">keyline 0.11.0, no working ffmpeg: video needs ffmpeg: install it (brew install ffmpeg) or pass --ffmpeg &lt;path&gt;; stills, apng and gif work without it
+</code></pre>
 <h2 id="templates-and-variants"><a class="anchor" href="#templates-and-variants">Templates and variants</a></h2>
 <p>A template is a scene file (<a href="../../docs/scene/#template-files">its format</a>) that <code>scene_create</code> loads by <code>url</code> or <code>path</code>, the same way <code>asset_add</code> loads an image. Its images are added as assets, <code>tokens</code> sets its variables, and any other <code>scene_create</code> input (<code>sizes</code>, <code>background</code> …) replaces the template&#39;s. The design has no tie to the template, which stays wherever it came from; one loaded by <code>url</code> is kept like <a href="#data-directory">any file added by URL</a>. A token named in <code>tokens</code> that the template doesn&#39;t have is an error that lists the ones it has.</p>
 <p><code>render</code> with <code>rows</code> makes variants: each row of token values is applied as <code>layer_update</code> with those <code>tokens</code> would, to a copy, and rendered, so a row changes every field bound to its tokens, sentences and image assets included; the saved scene doesn&#39;t change. A key that isn&#39;t one of the scene&#39;s tokens is an error naming the row and the tokens there are. <code>preview</code> shows the first row.</p>
@@ -802,7 +814,7 @@ fonts: Bricolage Grotesque 800, Inter 400/600
 <h3 id="fonts"><a class="anchor" href="#fonts">Fonts</a></h3>
 <p>Inter is bundled. A <code>fontFamily</code> that isn&#39;t installed is fetched from <a href="https://fonts.google.com">Google Fonts</a> once and cached in <code>&lt;data&gt;/fonts/</code> (tracked in <code>fonts/index.json</code>); the reply then starts with <code>fetched font &lt;family&gt; (&lt;n&gt; files)</code>. Fonts in <code>&lt;data&gt;/fonts/</code> and the <code>--fonts</code> folders are loaded too. Fonts are never taken from the machine&#39;s system fonts, so renders don&#39;t vary with what&#39;s installed.</p>
 <h3 id="ffmpeg"><a class="anchor" href="#ffmpeg">ffmpeg</a></h3>
-<p>Video clips, sounds, and MP4 and WebM output need <a href="https://ffmpeg.org">ffmpeg</a> (<code>brew install ffmpeg</code>, <code>apt install ffmpeg</code>, <code>winget install ffmpeg</code>), run as a separate program. It&#39;s looked up on every call that needs it (<code>--ffmpeg</code>, else the PATH), so it can be installed without a restart. Without it, those calls are refused with how to install it, <code>scene_create</code> says <code>video off</code> and the same up front, and everything else works, APNG and GIF included.</p>
+<p>Video clips, sounds, and MP4 and WebM output need <a href="https://ffmpeg.org">ffmpeg</a> (<code>brew install ffmpeg</code>, <code>apt install ffmpeg</code>, <code>winget install ffmpeg</code>), run as a separate program. It&#39;s looked up on every call that needs it (<code>--ffmpeg</code>, else the PATH), so it can be installed without a restart; <a href="#status"><code>status</code></a> says which one is found. Without it, those calls are refused with how to install it, <code>scene_create</code> says <code>video off</code> and the same up front, and everything else works, APNG and GIF included.</p>
 <h2 id="security"><a class="anchor" href="#security">Security</a></h2>
 <ul>
 <li><strong>Local files</strong> are read only in the <a href="#workspace">workspace</a> folders. A <code>path</code> starting with <code>~</code> is in the home folder, as in a shell; it is resolved through every symlink and <code>..</code> first, then must lie inside a workspace folder and be a regular file, so a link inside the folder can&#39;t lead outside it.</li>
@@ -854,7 +866,7 @@ the mp4 has 80 of its 125 frames: the encoder lost some; render again, or pass -
 
       <p class="doc-source">Also as <a href="index.md">Markdown</a>.</p>
     </article>
-    <nav class="doc-toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#conventions">Conventions</a><a href="#replies">Replies</a><a href="#scene_create">scene_create</a><a href="#asset_add">asset_add</a><a href="#layer_add">layer_add</a><a href="#layer_update">layer_update</a><a href="#scene_describe">scene_describe</a><a href="#render">render</a><a href="#templates-and-variants">Templates and variants</a><a href="#output-formats">Output formats</a><a href="#server-configuration">Server configuration</a><a href="#security">Security</a><a href="#limits">Limits</a><a href="#errors">Errors</a></nav>
+    <nav class="doc-toc" aria-label="On this page"><p class="toc-title">On this page</p><a href="#conventions">Conventions</a><a href="#replies">Replies</a><a href="#scene_create">scene_create</a><a href="#asset_add">asset_add</a><a href="#layer_add">layer_add</a><a href="#layer_update">layer_update</a><a href="#scene_describe">scene_describe</a><a href="#render">render</a><a href="#status">status</a><a href="#templates-and-variants">Templates and variants</a><a href="#output-formats">Output formats</a><a href="#server-configuration">Server configuration</a><a href="#security">Security</a><a href="#limits">Limits</a><a href="#errors">Errors</a></nav>
   </main>
 
   <footer class="footer">

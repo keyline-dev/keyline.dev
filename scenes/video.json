@@ -1,0 +1,648 @@
+{
+ "width": 1920,
+ "height": 1080,
+ "sizes": [
+  {
+   "id": "wide",
+   "width": 1280,
+   "height": 720,
+   "scale": 0.6667
+  },
+  {
+   "id": "story",
+   "width": 720,
+   "height": 1280,
+   "scale": 0.6667
+  }
+ ],
+ "fps": 30,
+ "background": "#0B0F12",
+ "assets": {
+  "van": "https://assets.mixkit.co/videos/4122/4122-1080.mp4",
+  "road": "https://assets.mixkit.co/videos/4245/4245-720.mp4",
+  "wall": "https://assets.mixkit.co/videos/43300/43300-720.mp4",
+  "ledge": "https://assets.mixkit.co/videos/43301/43301-720.mp4",
+  "look": "https://assets.mixkit.co/videos/43159/43159-1080.mp4",
+  "pan": "https://assets.mixkit.co/videos/43170/43170-1080.mp4",
+  "coffee": "https://assets.mixkit.co/videos/43173/43173-1080.mp4",
+  "chalk": "https://assets.mixkit.co/videos/41043/41043-1080.mp4",
+  "song": "https://audionautix.com/Music/FallingSky.mp3"
+ },
+ "audio": {
+  "asset": "song",
+  "trimStart": 96.285,
+  "volume": 0.8,
+  "fadeIn": 0.15,
+  "fadeOut": 1.1
+ },
+ "styles": {
+  "small": {
+   "fontFamily": "Inter",
+   "fontWeight": 600,
+   "fontSize": 38,
+   "color": "#FFF6E8"
+  }
+ },
+ "layers": [
+  {
+   "id": "s1",
+   "type": "shot",
+   "duration": 1.875,
+   "children": [
+    {
+     "type": "video",
+     "asset": "van",
+     "width": "fill",
+     "height": "fill",
+     "trimStart": 0,
+     "muted": true,
+     "focus": [
+      0.35,
+      0.5
+     ],
+     "animate": {
+      "scale": [
+       1.0,
+       1.08
+      ],
+      "duration": 1.875,
+      "ease": "none"
+     }
+    },
+    {
+     "type": "rect",
+     "width": "fill",
+     "height": "fill",
+     "fill": {
+      "type": "linear",
+      "angle": 180,
+      "stops": [
+       "#0B0F1200",
+       "#0B0F1200",
+       "#0B0F12B8"
+      ]
+     }
+    },
+    {
+     "type": "text",
+     "text": "Friday, 6:40 pm",
+     "style": "small",
+     "fontSize": 56,
+     "place": "bottom-left",
+     "margin": [
+      84,
+      72
+     ],
+     "enter": {
+      "effect": "fade",
+      "delay": 0.25,
+      "duration": 0.4
+     },
+     "media": {
+      "portrait": {
+       "margin": [
+        72,
+        320
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "type": "shot",
+   "duration": 1.875,
+   "children": [
+    {
+     "type": "video",
+     "asset": "wall",
+     "width": "fill",
+     "height": "fill",
+     "trimStart": 11.6,
+     "muted": true,
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "animate": {
+      "scale": [
+       1.12,
+       1.22
+      ],
+      "duration": 1.875,
+      "ease": "none"
+     }
+    },
+    {
+     "type": "rect",
+     "width": "fill",
+     "height": "fill",
+     "fill": {
+      "type": "linear",
+      "angle": 180,
+      "stops": [
+       "#0B0F1200",
+       "#0B0F1200",
+       "#0B0F12B8"
+      ]
+     }
+    },
+    {
+     "type": "text",
+     "text": "Go up.",
+     "fontFamily": "Big Shoulders Display",
+     "fontWeight": 900,
+     "color": "#FFF6E8",
+     "textTransform": "uppercase",
+     "lineHeight": 0.86,
+     "fontSize": 330,
+     "place": "bottom-left",
+     "margin": [
+      84,
+      64
+     ],
+     "split": "words",
+     "stagger": 0.09,
+     "enter": {
+      "effect": "fade-up",
+      "duration": 0.3
+     },
+     "media": {
+      "portrait": {
+       "fontSize": 300,
+       "margin": [
+        72,
+        300
+       ]
+      }
+     }
+    },
+    {
+     "id": "alt",
+     "type": "frame",
+     "flexDirection": "row",
+     "alignItems": "center",
+     "gap": 18,
+     "padding": [
+      16,
+      30
+     ],
+     "fill": "#0B0F12C8",
+     "borderRadius": 999,
+     "place": "top-right",
+     "margin": 72,
+     "enter": {
+      "effect": "fade-left",
+      "delay": 0.15,
+      "duration": 0.3
+     },
+     "media": {
+      "portrait": {
+       "margin": [
+        72,
+        270
+       ]
+      }
+     },
+     "children": [
+      {
+       "type": "icon",
+       "name": "mountain",
+       "width": 44,
+       "height": 44,
+       "color": "#FFB53E"
+      },
+      {
+       "type": "text",
+       "text": "{{n}} m",
+       "style": "small",
+       "fontSize": 44,
+       "fontWeight": 700,
+       "animate": {
+        "count": [
+         1180,
+         1312
+        ],
+        "separator": ",",
+        "duration": 1.6,
+        "ease": "power1.out"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "type": "shot",
+   "duration": 0.9375,
+   "children": [
+    {
+     "type": "video",
+     "asset": "chalk",
+     "width": "fill",
+     "height": "fill",
+     "trimStart": 3,
+     "muted": true,
+     "focus": [
+      0.5,
+      0.55
+     ],
+     "animate": {
+      "scale": [
+       1.0,
+       1.08
+      ],
+      "duration": 0.938,
+      "ease": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "type": "shot",
+   "duration": 0.9375,
+   "children": [
+    {
+     "type": "video",
+     "asset": "ledge",
+     "width": "fill",
+     "height": "fill",
+     "trimStart": 11,
+     "muted": true,
+     "focus": [
+      0.45,
+      0.5
+     ],
+     "animate": {
+      "scale": [
+       1.15,
+       1.2
+      ],
+      "duration": 0.938,
+      "ease": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "type": "shot",
+   "duration": 0.9375,
+   "children": [
+    {
+     "type": "video",
+     "asset": "road",
+     "width": "fill",
+     "height": "fill",
+     "trimStart": 8,
+     "muted": true,
+     "focus": [
+      0.3,
+      0.5
+     ],
+     "animate": {
+      "scale": [
+       1.0,
+       1.08
+      ],
+      "duration": 0.938,
+      "ease": "none"
+     }
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "type": "shot",
+   "duration": 0.9375,
+   "children": [
+    {
+     "type": "video",
+     "asset": "look",
+     "width": "fill",
+     "height": "fill",
+     "trimStart": 2.6,
+     "muted": true,
+     "focus": [
+      0.55,
+      0.4
+     ],
+     "animate": {
+      "scale": [
+       1.0,
+       1.08
+      ],
+      "duration": 0.938,
+      "ease": "none"
+     },
+     "media": {
+      "portrait": {
+       "focus": [
+        0.65,
+        0.4
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "type": "shot",
+   "duration": 2.8125,
+   "children": [
+    {
+     "type": "rect",
+     "width": "fill",
+     "height": "fill",
+     "fill": "#FFB53E"
+    },
+    {
+     "type": "frame",
+     "width": "fill",
+     "height": "fill",
+     "gridTemplateColumns": "1fr 1fr",
+     "gridTemplateRows": "1fr 1fr",
+     "gap": 12,
+     "children": [
+      {
+       "id": "q1",
+       "type": "frame",
+       "width": "fill",
+       "height": "fill",
+       "enter": {
+        "effect": "zoom-in",
+        "delay": 0.0,
+        "duration": 0.2
+       },
+       "children": [
+        {
+         "type": "video",
+         "asset": "coffee",
+         "width": "fill",
+         "height": "fill",
+         "trimStart": 1,
+         "muted": true,
+         "focus": [
+          0.75,
+          0.4
+         ]
+        }
+       ]
+      },
+      {
+       "id": "q2",
+       "type": "frame",
+       "width": "fill",
+       "height": "fill",
+       "enter": {
+        "effect": "zoom-in",
+        "delay": 0.469,
+        "duration": 0.2
+       },
+       "children": [
+        {
+         "type": "video",
+         "asset": "wall",
+         "width": "fill",
+         "height": "fill",
+         "trimStart": 13,
+         "muted": true,
+         "focus": [
+          0.48,
+          0.5
+         ]
+        }
+       ]
+      },
+      {
+       "id": "q3",
+       "type": "frame",
+       "width": "fill",
+       "height": "fill",
+       "enter": {
+        "effect": "zoom-in",
+        "delay": 0.938,
+        "duration": 0.2
+       },
+       "children": [
+        {
+         "type": "video",
+         "asset": "pan",
+         "width": "fill",
+         "height": "fill",
+         "trimStart": 3.6,
+         "muted": true,
+         "focus": [
+          0.55,
+          0.4
+         ]
+        }
+       ]
+      },
+      {
+       "id": "q4",
+       "type": "frame",
+       "width": "fill",
+       "height": "fill",
+       "enter": {
+        "effect": "zoom-in",
+        "delay": 1.406,
+        "duration": 0.2
+       },
+       "children": [
+        {
+         "type": "video",
+         "asset": "van",
+         "width": "fill",
+         "height": "fill",
+         "trimStart": 4,
+         "muted": true,
+         "focus": [
+          0.4,
+          0.5
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "mark",
+     "type": "frame",
+     "width": 300,
+     "height": 300,
+     "borderRadius": 999,
+     "fill": "#FFB53E",
+     "place": "center",
+     "enter": {
+      "effect": "pop",
+      "delay": 1.875,
+      "duration": 0.4
+     },
+     "children": [
+      {
+       "type": "icon",
+       "name": "mountain",
+       "width": 170,
+       "height": 170,
+       "color": "#0B0F12",
+       "strokeWidth": 2,
+       "place": "center"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "type": "shot",
+   "duration": 1.875,
+   "children": [
+    {
+     "type": "video",
+     "asset": "coffee",
+     "width": "fill",
+     "height": "fill",
+     "trimStart": 2,
+     "muted": true,
+     "focus": [
+      0.72,
+      0.45
+     ],
+     "animate": {
+      "scale": [
+       1.0,
+       1.08
+      ],
+      "duration": 1.875,
+      "ease": "none"
+     }
+    },
+    {
+     "type": "rect",
+     "width": "fill",
+     "height": "fill",
+     "fill": {
+      "type": "linear",
+      "angle": 180,
+      "stops": [
+       "#0B0F1200",
+       "#0B0F1200",
+       "#0B0F12B8"
+      ]
+     }
+    },
+    {
+     "type": "text",
+     "text": "Stay for breakfast.",
+     "fontFamily": "Big Shoulders Display",
+     "fontWeight": 900,
+     "color": "#FFF6E8",
+     "textTransform": "uppercase",
+     "lineHeight": 0.86,
+     "fontSize": 225,
+     "place": "top-left",
+     "margin": [
+      84,
+      72
+     ],
+     "split": "words",
+     "stagger": 0.09,
+     "enter": {
+      "effect": "fade-up",
+      "duration": 0.3
+     },
+     "media": {
+      "portrait": {
+       "fontSize": 205,
+       "place": "bottom-left",
+       "margin": [
+        72,
+        300
+       ],
+       "width": "fill"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "type": "shot",
+   "duration": 2.8125,
+   "children": [
+    {
+     "type": "rect",
+     "width": "fill",
+     "height": "fill",
+     "fill": "#FFB53E"
+    },
+    {
+     "type": "frame",
+     "flexDirection": "column",
+     "alignItems": "center",
+     "gap": 56,
+     "place": "center",
+     "children": [
+      {
+       "type": "icon",
+       "name": "mountain",
+       "width": 150,
+       "height": 150,
+       "color": "#0B0F12",
+       "strokeWidth": 2,
+       "enter": {
+        "effect": "pop",
+        "duration": 0.4
+       }
+      },
+      {
+       "type": "text",
+       "text": "Rimrock",
+       "fontFamily": "Big Shoulders Display",
+       "fontWeight": 900,
+       "color": "#0B0F12",
+       "textTransform": "uppercase",
+       "lineHeight": 0.86,
+       "fontSize": 340,
+       "split": "chars",
+       "stagger": 0.04,
+       "enter": {
+        "effect": "fade-up",
+        "delay": 0.1,
+        "duration": 0.3
+       },
+       "media": {
+        "portrait": {
+         "fontSize": 270
+        }
+       }
+      },
+      {
+       "type": "text",
+       "text": "Packs and ropes for long weekends",
+       "style": "small",
+       "fontSize": 46,
+       "color": "#0B0F12",
+       "textAlign": "center",
+       "enter": {
+        "effect": "fade",
+        "delay": 0.7,
+        "duration": 0.4
+       }
+      }
+     ],
+     "clipsContent": false
+    }
+   ],
+   "transition": {
+    "type": "wipe-up",
+    "duration": 0.3
+   }
+  }
+ ]
+}

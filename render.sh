@@ -37,6 +37,15 @@ r scenes/menu.json --out assets/menu --size instagram-portrait --size a4 --forma
 r scenes/menu.json --out assets/menu --size story-loop --format mp4
 r scenes/menu.json --out assets/menu --size story-loop --format webp --time 5
 
+# The video section: real clips cut to a song, with sound. The page plays smaller copies.
+r scenes/video.json --out assets/video --format mp4
+r scenes/video.json --out assets/video --format webp --time 3
+for s in wide story; do
+  ffmpeg -v error -y -i "assets/video/$s-v0.mp4" -vf "scale=$([ "$s" = wide ] && echo 1120 || echo 540):-2" -c:v libx264 -crf 25 -preset slow \
+    -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart "assets/video/$s-web.mp4"
+  rm "assets/video/$s-v0.mp4"
+done
+
 # The image at the top of keyline's README (and for posts): one prompt, every size.
 r scenes/readme-hero.json --out assets/readme --format png
 # README motion: the festival teaser as animated WebP (GitHub doesn't play
